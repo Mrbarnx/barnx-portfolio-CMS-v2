@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/experience',
     '/impact',
     '/barnx-studio',
+    '/barnx-studio/resources',
     '/barnx-studio/prompts',
     '/barnx-studio/open-source-assets',
     '/barnx-studio/ui-lab',
