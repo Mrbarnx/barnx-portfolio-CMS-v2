@@ -1,8 +1,8 @@
 import 'server-only';
-import { recommendations, resourceTopic, type LibraryItem } from '@/data/studio-recommendations';
+import { barnxSkillNotes, recommendations, resourceTopic, type LibraryItem } from '@/data/studio-recommendations';
 import { getPublishedStudioResources, getPublishedPrompts, getPublishedLearningPaths } from '@/lib/cms/publicStudio';
 
-export type LibraryQuery = { q?: string | string[]; topic?: string | string[]; source?: string | string[] };
+export type LibraryQuery = { q?: string | string[]; topic?: string | string[]; source?: string | string[]; collection?: string | string[] };
 
 export async function getLibraryItems(): Promise<LibraryItem[]> {
   const [resources, prompts, paths] = await Promise.all([
@@ -30,5 +30,5 @@ export async function getLibraryItems(): Promise<LibraryItem[]> {
     href:'/barnx-studio/learning-paths/docker-fundamentals', access:'Free',
   });
   const featured = items.filter(item => item.featured);
-  return [...featured, ...recommendations.filter(item => item.featured), ...items.filter(item => !item.featured), ...recommendations.filter(item => !item.featured)];
+  return [...featured, ...recommendations.filter(item => item.featured), ...items.filter(item => !item.featured), ...recommendations.filter(item => !item.featured), ...barnxSkillNotes];
 }
