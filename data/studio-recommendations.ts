@@ -1,7 +1,5 @@
 export const topics = [
   ['all', 'All topics'],
-  ['skills', 'Skills to install'],
-  ['skill-notes', 'Skill notes'],
   ['design', 'Web design & motion'],
   ['engineering', 'Engineering'],
   ['automation', 'Automation'],
@@ -20,29 +18,27 @@ export type LibraryItem = {
   tags: string[];
   source: 'barnx' | 'external';
   href?: string;
-  collections?: ('nick' | 'stack')[];
   featured?: boolean;
   access?: 'Free' | 'Premium' | 'Mixed access';
   setup?: string;
 };
 
 export const recommendations: LibraryItem[] = [
-  {id:'motionsites',collections:['stack'],title:'MotionSites Web Builder',summary:'Plan cinematic heroes and scroll stories around a strong design reference.',kind:'Agent skill',topics:['skills','design'],tags:['Claude Code','Scroll','Landing pages'],source:'external',href:'https://github.com/Motionsites-AI/claude-skill',featured:true,setup:'Start with the upstream README. Choose a motion recipe that fits your layout, then check it on a phone.'},
-  {id:'impeccable',collections:['nick','stack'],title:'Impeccable',summary:'Give a coding agent a vocabulary for finding weak hierarchy, spacing and visual polish.',kind:'Agent skill',topics:['skills','design'],tags:['Design review','Accessibility','UI'],source:'external',href:'https://github.com/pbakaus/impeccable',featured:true,setup:'Use the project’s install guide for your editor. Try a critique before asking it to rewrite anything.'},
-  {id:'openai-skills',collections:['stack'],title:'OpenAI Skills',summary:'Find task-specific instructions and resources for Codex, from design to documents.',kind:'Skill collection',topics:['skills','engineering'],tags:['Codex','GitHub'],source:'external',href:'https://github.com/openai/skills',setup:'Install only the individual skill you need, using the upstream instructions.'},
-  {id:'motion',collections:['stack'],title:'Motion for React',summary:'Build layout transitions and microinteractions without maintaining your own animation engine.',kind:'Library',topics:['design','engineering'],tags:['React','Animation','Reduced motion'],source:'external',href:'https://motion.dev/docs/react'},
+  {id:'motionsites',title:'MotionSites Web Builder',summary:'Plan cinematic heroes and scroll stories around a strong design reference.',kind:'Agent skill',topics:['design'],tags:['Claude Code','Scroll','Landing pages'],source:'external',href:'https://github.com/Motionsites-AI/claude-skill',featured:true,setup:'Start with the upstream README. Choose a motion recipe that fits your layout, then check it on a phone.'},
+  {id:'impeccable',title:'Impeccable',summary:'Give a coding agent a vocabulary for finding weak hierarchy, spacing and visual polish.',kind:'Agent skill',topics:['design'],tags:['Design review','Accessibility','UI'],source:'external',href:'https://github.com/pbakaus/impeccable',featured:true,setup:'Use the project’s install guide for your editor. Try a critique before asking it to rewrite anything.'},
+  {id:'openai-skills',title:'OpenAI Skills',summary:'Find task-specific instructions and resources for Codex, from design to documents.',kind:'Skill collection',topics:['engineering'],tags:['Codex','GitHub'],source:'external',href:'https://github.com/openai/skills',setup:'Install only the individual skill you need, using the upstream instructions.'},
+  {id:'motion',title:'Motion for React',summary:'Build layout transitions and microinteractions without maintaining your own animation engine.',kind:'Library',topics:['design','engineering'],tags:['React','Animation','Reduced motion'],source:'external',href:'https://motion.dev/docs/react'},
   {id:'shadcn-ui',title:'shadcn/ui',summary:'Start with editable component source when you want a UI kit without committing to a fixed visual theme.',kind:'Component kit',topics:['design','engineering'],tags:['React','Components','Tailwind'],source:'external',href:'https://ui.shadcn.com/docs'},
   {id:'n8n-docs',title:'n8n Workflow Guide',summary:'Learn how triggers, nodes and executions fit together before connecting a real business workflow.',kind:'Guide',topics:['automation','learning'],tags:['n8n','Webhooks','Workflows'],source:'external',href:'https://docs.n8n.io/workflows/'},
   {id:'docker-docs',title:'Docker Get Started',summary:'Use the official walkthrough to practice images, containers and Compose alongside the Barnx learning path.',kind:'Guide',topics:['engineering','learning'],tags:['Docker','Containers','DevOps'],source:'external',href:'https://docs.docker.com/get-started/'},
-  {id:'nick-library',title:'Nick Saraev’s resource library',summary:'Browse the full index of tools, repositories and prompts mentioned in Nick’s videos.',kind:'Resource index',topics:['learning'],tags:['Nick Saraev','Video resources','Full index'],source:'external',href:'https://go.nicksaraev.com/resources',collections:['nick']},
-  {id:'anthropic-skills',title:'Anthropic Skills',summary:'Browse example skill folders and see how instructions, references and scripts fit together.',kind:'Skill collection',topics:['skills','engineering'],tags:['Claude','Skills'],source:'external',href:'https://github.com/anthropics/skills',collections:['nick'],setup:'Choose the individual skill you need and follow its own setup instructions.'},
-  {id:'matt-pocock-skills',title:'Matt Pocock’s Skills',summary:'Find agent workflows for clarifying requirements, planning changes and testing software.',kind:'Skill collection',topics:['skills','engineering'],tags:['Planning','Testing'],source:'external',href:'https://github.com/mattpocock/skills',collections:['nick'],setup:'Read the skill you plan to use and start by trying it on a small, reversible change.'},
-  {id:'addy-osmani-skills',title:'Addy Osmani’s Agent Skills',summary:'Explore engineering playbooks for building and reviewing software with a coding agent.',kind:'Skill collection',topics:['skills','engineering'],tags:['Code review','Engineering'],source:'external',href:'https://github.com/addyosmani/agent-skills',collections:['nick'],setup:'Pick the workflow for your editor and review the files before installation.'},
-  {id:'obsidian-skills',title:'Obsidian Skills',summary:'Help an agent write note formats it can use with Obsidian, including Markdown and Canvas.',kind:'Skill collection',topics:['skills','engineering'],tags:['Obsidian','Notes','Markdown'],source:'external',href:'https://github.com/kepano/obsidian-skills',collections:['nick'],setup:'Try it in a sample vault before giving an agent access to your own notes.'},
-  {id:'three-js',title:'Three.js',summary:'Build interactive 3D for the web when an illustration or a flat animation is not enough.',kind:'Library',topics:['design','creative'],tags:['3D','WebGL','JavaScript'],source:'external',href:'https://github.com/mrdoob/three.js',collections:['nick']},
-  {id:'stanford-agents',title:'Engineering AI Agents',summary:'Explore Stanford’s course materials on building and evaluating AI agents.',kind:'Course',topics:['engineering','learning'],tags:['Stanford','AI agents','Evaluation'],source:'external',href:'https://cs329z.stanford.edu/',collections:['nick']},
-  {id:'squoosh',title:'Squoosh',summary:'Compare image formats and compression settings before adding large visuals to a website.',kind:'Tool',topics:['creative','design'],tags:['Images','Performance'],source:'external',href:'https://squoosh.app/',collections:['nick']},
-  {id:'hyperframes',collections:['nick','stack'],title:'HyperFrames',summary:'Build scripted video compositions when you need repeatable motion, captions and exports.',kind:'Tool',topics:['creative','design'],tags:['Video','Motion graphics','Captions'],source:'external',href:'https://github.com/heygen-com/hyperframes'},
+  {id:'anthropic-skills',title:'Anthropic Skills',summary:'Browse example skill folders and see how instructions, references and scripts fit together.',kind:'Skill collection',topics:['engineering'],tags:['Claude','Skills'],source:'external',href:'https://github.com/anthropics/skills',setup:'Choose the individual skill you need and follow its own setup instructions.'},
+  {id:'matt-pocock-skills',title:'Matt Pocock’s Skills',summary:'Find agent workflows for clarifying requirements, planning changes and testing software.',kind:'Skill collection',topics:['engineering'],tags:['Planning','Testing'],source:'external',href:'https://github.com/mattpocock/skills',setup:'Read the skill you plan to use and start by trying it on a small, reversible change.'},
+  {id:'addy-osmani-skills',title:'Addy Osmani’s Agent Skills',summary:'Explore engineering playbooks for building and reviewing software with a coding agent.',kind:'Skill collection',topics:['engineering'],tags:['Code review','Engineering'],source:'external',href:'https://github.com/addyosmani/agent-skills',setup:'Pick the workflow for your editor and review the files before installation.'},
+  {id:'obsidian-skills',title:'Obsidian Skills',summary:'Help an agent write note formats it can use with Obsidian, including Markdown and Canvas.',kind:'Skill collection',topics:['engineering'],tags:['Obsidian','Notes','Markdown'],source:'external',href:'https://github.com/kepano/obsidian-skills',setup:'Try it in a sample vault before giving an agent access to your own notes.'},
+  {id:'three-js',title:'Three.js',summary:'Build interactive 3D for the web when an illustration or a flat animation is not enough.',kind:'Library',topics:['design','creative'],tags:['3D','WebGL','JavaScript'],source:'external',href:'https://github.com/mrdoob/three.js'},
+  {id:'stanford-agents',title:'Engineering AI Agents',summary:'Explore Stanford’s course materials on building and evaluating AI agents.',kind:'Course',topics:['engineering','learning'],tags:['Stanford','AI agents','Evaluation'],source:'external',href:'https://cs329z.stanford.edu/'},
+  {id:'squoosh',title:'Squoosh',summary:'Compare image formats and compression settings before adding large visuals to a website.',kind:'Tool',topics:['creative','design'],tags:['Images','Performance'],source:'external',href:'https://squoosh.app/'},
+  {id:'hyperframes',title:'HyperFrames',summary:'Build scripted video compositions when you need repeatable motion, captions and exports.',kind:'Tool',topics:['creative','design'],tags:['Video','Motion graphics','Captions'],source:'external',href:'https://github.com/heygen-com/hyperframes'},
 ];
 
 export function resourceTopic(value: string): Topic {
@@ -86,5 +82,5 @@ const notes: StackNote[] = [
 
 export const barnxSkillNotes: LibraryItem[] = notes.map(([title,topic,summary,step]) => ({
  id:'barnx-skill-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),title,summary,kind:'Skill note',
- topics:['skill-notes',topic],tags:['Barnx workflow'],source:'barnx',collections:['stack'],setup:step,
+ topics:[topic],tags:['Barnx workflow'],source:'barnx',setup:step,
 }));

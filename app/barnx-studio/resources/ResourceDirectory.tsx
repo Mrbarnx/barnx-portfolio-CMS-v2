@@ -8,8 +8,9 @@ import type { LibraryQuery } from './library-data';
 import styles from './directory.module.css';
 
 const first = (value?: string | string[]) => Array.isArray(value) ? value[0] || '' : value || '';
-const sources = [['all', 'All sources'], ['barnx', 'Made by Barnx'], ['external', 'Recommended']] as const;
-const collections = [['all','All collections'],['nick','Nick’s picks'],['stack','Barnx skill stack']] as const;
+const sources = [['all', 'All sources'], ['barnx', 'Made by Barnx'], ['external', 'Official sources']] as const;
+const skillsCollection = 'skills-install';
+const skillsName = 'Barnx Skills Install';
 const limit = 12;
 
 function parse(query: LibraryQuery) {
@@ -18,7 +19,7 @@ function parse(query: LibraryQuery) {
   const collection = first(query.collection);
   return {
     q: first(query.q).slice(0, 120),
-    collection: collections.find(([id]) => id === collection)?.[0] ?? 'all',
+    collection: [skillsCollection, 'nick', 'stack'].includes(collection) || ['skills', 'skill-notes'].includes(topic) ? skillsCollection : 'all',
     topic: topics.find(([id]) => id === topic)?.[0] ?? 'all',
     source: sources.find(([id]) => id === source)?.[0] ?? 'all',
   };
@@ -46,6 +47,18 @@ export function ResourceDirectory({ items, initial, standalone = false }: {items
       setFilters(parse({q:params.get('q') ?? '',topic:params.get('topic') ?? '',source:params.get('source') ?? '',collection:params.get('collection') ?? ''}));
       setVisible(limit);
     };
+    function canonicalize() {
+      const url = new URL(window.location.href);
+      const current = url.searchParams.get('collection') ?? '';
+      const topic = url.searchParams.get('topic') ?? '';
+      const next = parse({collection:current,topic});
+      if (next.collection === skillsCollection && (current !== skillsCollection || next.topic !== topic && topic)) {
+        url.searchParams.set('collection',skillsCollection);
+        if (next.topic === 'all') url.searchParams.delete('topic');
+        window.history.replaceState(window.history.state,'',url);
+      }
+    }
+    canonicalize();
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
   }, []);
@@ -63,7 +76,7 @@ export function ResourceDirectory({ items, initial, standalone = false }: {items
   }
 
   const results = items.filter(item => {
-    if (filters.collection !== 'all' && !item.collections?.includes(filters.collection)) return false;
+    if (filters.collection === skillsCollection && item.source !== 'external' && item.kind !== 'Skill note') return false;
     if (filters.source !== 'all' && item.source !== filters.source) return false;
     if (filters.topic !== 'all' && !item.topics.includes(filters.topic)) return false;
     const words = [item.title,item.summary,item.kind,item.setup ?? '',...item.tags,
@@ -76,20 +89,19 @@ export function ResourceDirectory({ items, initial, standalone = false }: {items
     <div className={styles.head}>
       <div>
         <span className={styles.kicker}><span aria-hidden className={styles.dot}/> BARNX STUDIO / RESOURCES</span>
-        {standalone ? <h1 id="directory-title">The resource library.</h1> : <h2 id="directory-title">Find your next build.</h2>}
-        <p>Start with a Barnx build, or find the skills and tools to make your own.</p>
+        {standalone
+          ? <h1 id="directory-title">{filters.collection === skillsCollection ? skillsName : 'The resource library.'}</h1>
+          : <h2 id="directory-title">{filters.collection === skillsCollection ? skillsName : 'Find your next build.'}</h2>}
+        <p>{filters.collection === skillsCollection ? 'A Barnx collection of skills, setup guides and workflow notes, organized by what you want to build.' : 'Start with a Barnx build, or find the skills and tools to make your own.'}</p>
       </div>
       {!standalone && <Link href="/barnx-studio/resources" className={styles.directoryLink}>Open full library <ArrowUpRight aria-hidden size={16}/></Link>}
       {standalone && <ArrowDownRight className={styles.headArrow} size={54} strokeWidth={1.2} aria-hidden/>}
     </div>
     <div className={styles.quick} aria-label="Start here">
-      <button type="button" aria-pressed={filters.topic==='skills' && filters.source==='all' && filters.collection==='all' && !filters.q} onClick={()=>update({q:'',topic:'skills',source:'all',collection:'all'},true)}><span><b>Skills to install</b><small>Give your agent a better starting point.</small></span><ArrowRight size={17} aria-hidden/></button>
-      <button type="button" aria-pressed={filters.source==='barnx' && filters.topic==='all' && filters.collection==='all' && !filters.q} onClick={()=>update({q:'',topic:'all',source:'barnx',collection:'all'},true)}><span><b>Made by Barnx</b><small>Prompts, code and workflows from the Studio.</small></span><ArrowRight size={17} aria-hidden/></button>
-      <button type="button" aria-pressed={filters.collection==='nick'} onClick={()=>update({q:'',topic:'all',source:'all',collection:'nick'},true)}><span><b>Nick’s picks</b><small>Selected links from Nick Saraev’s videos.</small></span><ArrowRight size={17} aria-hidden/></button>
-      <button type="button" aria-pressed={filters.collection==='stack'} onClick={()=>update({q:'',topic:'all',source:'all',collection:'stack'},true)}><span><b>Barnx skill stack</b><small>Tools and workflow notes by category.</small></span><ArrowRight size={17} aria-hidden/></button>
+      <button type="button" aria-pressed={filters.collection===skillsCollection} onClick={()=>update({q:'',topic:'all',source:'all',collection:skillsCollection},true)}><span><b>{skillsName}</b><small>Browse the curated skills, tools and workflow notes.</small></span><ArrowRight size={17} aria-hidden/></button>
+      <button type="button" aria-pressed={filters.source==='barnx' && filters.collection==='all'} onClick={()=>update({q:'',topic:'all',source:'barnx',collection:'all'},true)}><span><b>Made by Barnx</b><small>Prompts, code and workflows from the Studio.</small></span><ArrowRight size={17} aria-hidden/></button>
     </div>
-    {filters.collection==='nick' && <p className={styles.collectionNote}>Selected from <a href="https://go.nicksaraev.com/resources" rel="noopener noreferrer" target="_blank">Nick Saraev’s full resource library</a>. Each tool links to its original publisher.</p>}
-    {filters.collection==='stack' && <p className={styles.collectionNote}>Barnx workflow notes explain when to use each skill. Public tools link to setup instructions; notes are not downloadable skills.</p>}
+    {filters.collection===skillsCollection && <p className={styles.collectionNote}>Tools open their official sources. Barnx workflow notes explain when to use them and aren’t installs.</p>}
     <div className={styles.controls}>
       <div className={styles.search}>
         <Search size={20} aria-hidden/>
@@ -108,7 +120,7 @@ export function ResourceDirectory({ items, initial, standalone = false }: {items
     </div>
     {results.length===0 ? <div className={styles.empty}><h3>No matches</h3><p>Try a broader term or choose a different topic.</p></div> :
       <ul className={styles.cards}>{results.slice(0,visible).map(item=><li className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><span data-source={item.source}>{item.kind==='Skill note'?'Barnx note':item.source==='barnx'?'Made by Barnx':item.collections?.includes('nick')?'Via Nick Saraev':'Recommended'}</span><span>{item.access ?? (item.featured?'Start here':item.kind)}</span></div>
+        <div className={styles.cardTop}><span data-source={item.source}>{item.kind==='Skill note'?'Barnx note':item.source==='barnx'?'Made by Barnx':'External resource'}</span><span>{item.access ?? (item.featured?'Start here':item.kind)}</span></div>
         <h3>{item.title}</h3><p>{item.summary}</p>
         {item.setup && <details><summary>{item.kind==='Skill note'?'How to use it':'Before you install'}</summary><div>{item.setup}{item.kind!=='Skill note'?' Review the source and permissions first.':''}</div></details>}
         <ul aria-label="Tags" className={styles.tags}>{item.tags.slice(0,3).map((tag,index)=><li key={index}>{tag}</li>)}</ul>
