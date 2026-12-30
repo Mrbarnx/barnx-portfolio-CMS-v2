@@ -78,7 +78,7 @@ const primarySections = [...nav, ['Résumé','/resume']];
 const footerGroups = [
   { title: 'Explore', links: [['Home','/'],['Projects','/projects'],['Impact','/impact'],['Experience','/experience']] },
   { title: 'Work with me', links: [['Capabilities','/capabilities'],['Services','/services'],['Skills','/skills'],['Request a quote','/quote']] },
-  { title: 'Resources', links: [['Barnx Studio','/barnx-studio'],['Resource library','/barnx-studio/resources'],['Résumé','/resume']] },
+  { title: 'Resources', links: [['Barnx Studio','/barnx-studio'],['Product index','/apps'],['Resource library','/barnx-studio/resources'],['Résumé','/resume']] },
 ];
 
 function isCurrent(path:string, href:string){
@@ -112,7 +112,7 @@ function PortfolioHeader({path}:{path:string}){
     if(restoreFocus) trigger.current?.focus({preventScroll:true});
   }
 
-  return <header className={styles.header} data-scrolled={scrolled}>
+  return <header className={styles.header} data-home={path==='/'} data-scrolled={scrolled}>
     <div className={styles.headerInner}>
       <div className={styles.brand}><Logo/></div>
       <nav className={styles.desktopNav} aria-label="Primary">
@@ -149,10 +149,11 @@ function PortfolioHeader({path}:{path:string}){
 }
 
 function PortfolioFooter({settings}:{settings:PublicSiteSettings}){
+  const home=usePathname()==="/";
   return <footer className={styles.footer}>
     <div className={styles.footerFrame}>
       <div className={styles.footerCta}>
-        <div><p>WORK WITH BARNX</p><h2>Have something to build?</h2></div>
+        <div><p>WORK WITH BARNX</p><h2>{home?"What would you stop doing by hand?":"Have something to build?"}</h2>{home && <div className={styles.offer}>Walk me through one task. I’ll help you decide whether to connect your tools or build something new.</div>}</div>
         <Link href="/quote" className={styles.quote}>Request a quote <ArrowUpRight size={18} aria-hidden/></Link>
       </div>
       <div className={styles.footerColumns}>

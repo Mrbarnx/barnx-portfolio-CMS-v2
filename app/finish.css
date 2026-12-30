@@ -19,3 +19,27 @@ body main .techStrip.techMarquee .techMarqueeTrack{width:100%!important;transfor
 body main .techStrip.techMarquee .techMarqueeGroup:first-child{flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%;flex-wrap:wrap!important;justify-content:center!important;gap:12px 24px!important}
 body main .techMarquee .techMarqueeItem{width:auto!important;min-width:0!important;gap:7px!important}
 body main .techStrip.techMarquee .techMarqueeGroup[aria-hidden="true"]{display:none!important}
+
+@font-face{font-family:Geist;src:url('/brand/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body:has(.portfolioHome),body:has(.portfolioHome) button{font-family:Geist,Arial,sans-serif}
+body:has(.portfolioHome){background:white}
+body main.portfolioHome{padding:0;margin:0;max-width:none;width:100%}
+body main.portfolioHome .featured{scroll-margin-top:90px}
+.portfolioHome .mobileStoryTap{touch-action:manipulation}
+.portfolioHome .mobileStoryTap .aboutImage{transition:filter .6s,transform .6s}
+.portfolioHome .aboutImage.state1{filter:grayscale(1)}
+.portfolioHome .aboutImage.state2{transform:scale(.96)}
+@media(max-width:767px){.portfolioHome .mobileStoryTap{cursor:pointer}}
+
+.portfolioHome .projectCard .projectVisual:has(.projectPrint){padding:0;position:relative;overflow:hidden}
+.portfolioHome .projectVisual:has(.projectPrint)>:is(strong,small,.browser){display:none}
+.portfolioHome .projectPrint{display:block;position:absolute;inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.85,.25,1)}
+.projectPrint.layers{background:#0e1015}.projectPrint.sound{background:#123ff5}.projectPrint.flow{background:#edf0f4}
+.portfolioHome .projectCard:is(:hover,:focus-visible) .projectPrint{transform:scale(1.09) rotate(-4deg)}
+.portfolioHome .projectGrid .projectCard{display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none}
+.portfolioHome .projectGrid .projectBody{display:flex;flex-direction:column;flex:1;padding:24px 0}
+.portfolioHome .projectGrid .projectBody h3{line-height:1.15;letter-spacing:-.04em}
+.portfolioHome .projectGrid .projectBody em{margin-top:auto;padding-top:15px;color:#103adc}
+.portfolioHome .projectGrid .projectBody p{color:#50535b}
+.portfolioHome .featured .sectionHead .button{white-space:nowrap}
+@media(max-width:900px){.portfolioHome .featured .sectionHead{align-items:flex-start;flex-direction:column;gap:14px}}

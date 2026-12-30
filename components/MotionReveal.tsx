@@ -16,5 +16,5 @@ export function MotionSection({ children, className, delay = 0, id }: RevealProp
 
 export function PageMotion({ children }: { children: React.ReactNode }) {
   const reduced = useReducedMotion();
-  return <motion.div className="pageMotion" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -8 }} transition={{ duration: .45, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
+  return <motion.div className="pageMotion" initial={false} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -8 }} transition={{ duration: .45, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
