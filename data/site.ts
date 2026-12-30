@@ -1,4 +1,4 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://barnx-portfolio-v2.vercel.app';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://barnx.indevs.in';
 
 export type PublicSiteSettings = {
   headline: string;
@@ -26,5 +26,5 @@ export const site = {
   url: siteUrl,
   github: 'https://github.com/Mrbarnx',
   linkedin: 'https://www.linkedin.com/in/mrbarns',
-  x: 'https://x.com/MRBARNX',
+  x: 'https://x.com/mrbarnxx',
 };

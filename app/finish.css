@@ -1,0 +1,21 @@
+.workEvidence{display:flex;margin:0 auto 50px;max-width:1160px;justify-content:space-around;text-align:center;padding:24px;gap:15px;flex-wrap:wrap;border-block:1px solid #d3d5dc;font-size:15px;font-weight:600}
+body main a:focus-visible,body main button:focus-visible{outline:3px solid #3262ff;outline-offset:4px}
+body main .newsletter{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
+body main .newsletter p{font-size:17px;max-width:540px}
+body main .techMarquee .techMarqueeTrack{animation-play-state:paused}
+body main .techMarquee{overflow-x:auto;scrollbar-width:thin}
+body main .techMarquee .techMarqueeGroup[aria-hidden=true]{display:none}
+body main .techMarqueeItem:before{content:'✳';color:#2147d8}
+@media(prefers-reduced-motion:no-preference){
+ main .experienceLink:hover,main .experienceLink:focus-visible{color:#143eda;transform:translateX(4px)}
+ main .experienceLink{transition:transform .25s,color .25s}
+ main:not(:has(.workEvidence)) .sectionHead{animation:arrive .42s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){body main *,body main *::before,body main *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}body main .capabilitiesTeaser{opacity:1!important;transform:none!important}}
+
+body main .techStrip.techMarquee{padding-inline:5vw!important;height:auto!important;mask:none!important}
+body main .techStrip.techMarquee .techMarqueeTrack{width:100%!important;transform:none!important;animation:none!important;mask:none!important}
+body main .techStrip.techMarquee .techMarqueeGroup:first-child{flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%;flex-wrap:wrap!important;justify-content:center!important;gap:12px 24px!important}
+body main .techMarquee .techMarqueeItem{width:auto!important;min-width:0!important;gap:7px!important}
+body main .techStrip.techMarquee .techMarqueeGroup[aria-hidden="true"]{display:none!important}

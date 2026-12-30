@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,Github,Linkedin,Mail,Menu,X as Close} from 'lucide-react';
+import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,Github,Instagram,Linkedin,Mail,Menu,X as Close} from 'lucide-react';
 import styles from './SiteShell.module.css';
 import type { PublicSiteSettings } from '@/data/site';
 
@@ -35,9 +35,10 @@ function OriginalSiteShell({children,settings}:{children:React.ReactNode;setting
           <Logo/>
           <p>Full-stack software, AI-powered systems, API integrations and practical business automation.</p>
           <div className="socials">
+            <a href="https://www.instagram.com/mrbarn_x/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a>
             <a href={settings.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
             <a href={settings.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a>
-            <a href={settings.x} target="_blank" rel="noreferrer" aria-label="X"><XSocial/></a>
+            <a href={settings.x.toLowerCase()==="https://x.com/mrbarnx"?"https://x.com/mrbarnxx":settings.x} target="_blank" rel="noreferrer" aria-label="X"><XSocial/></a>
             <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok"><TikTokSocial/></a>
             <a href={`mailto:${settings.email}`} aria-label="Email"><Mail/></a>
           </div>
@@ -169,9 +170,10 @@ function PortfolioFooter({settings}:{settings:PublicSiteSettings}){
       <div className={styles.footerEnd}>
         <small>© 2026 Barnx. Built with Next.js.</small>
         <div className={styles.footerSocials}>
+          <a href="https://www.instagram.com/mrbarn_x/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a>
           <a href={settings.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
           <a href={settings.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a>
-          <a href={settings.x} target="_blank" rel="noreferrer" aria-label="X"><XSocial/></a>
+          <a href={settings.x.toLowerCase()==="https://x.com/mrbarnx"?"https://x.com/mrbarnxx":settings.x} target="_blank" rel="noreferrer" aria-label="X"><XSocial/></a>
           <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok"><TikTokSocial/></a>
           <a href={`mailto:${settings.email}`} aria-label="Email"><Mail/></a>
         </div>

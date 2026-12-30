@@ -1,0 +1,22 @@
+.page{max-width:1120px;margin:auto;padding:145px 5vw 80px;color:#11141b}
+.page header>a,.page footer a{color:#1644ca;font-weight:600}
+.page h1,.page h2{font:600 clamp(48px,7vw,100px)/.98 Arial,sans-serif;letter-spacing:-.077em;margin:28px 0 18px;text-wrap:balance}
+.page h1 span{color:#173adb}
+.page h2{font-size:clamp(34px,4.3vw,60px)}
+.page p{font-size:clamp(17px,2vw,22px);line-height:1.4;max-width:55ch}
+.page nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:26px 0}
+.page nav a{font-size:15px;font-weight:600;padding:12px 0}
+.feature{background:#1236cc;color:white;display:flex;justify-content:space-between;align-items:center;padding:clamp(28px,5vw,64px);border-radius:30px;gap:2em;overflow:hidden}
+.feature p{max-width:36ch;font-size:18px;margin-bottom:30px}
+.stack{position:relative;width:25%;aspect-ratio:1;flex:none;perspective:660px}
+.stack i{display:grid;place-items:center;position:absolute;inset:12%;transform:rotateY(-25deg) rotateZ(10deg);background:#f4f3f1;color:#1236cc;font:600 7vw/1 Arial;border-radius:20%;transition:transform .4s ease-out}
+.stack i:first-child{transform:translate(-25%,6%) rotate(-18deg);background:#7592fc}
+.stack i:nth-child(2){background:#b7c9ff;transform:translate(-13%,3%) rotate(-5deg)}
+.page section{margin:72px 0;scroll-margin-top:110px}
+.row{display:grid;grid-template-columns:27% 1fr auto;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid #d3d4db}
+.row strong{font-size:21px;letter-spacing:-.04em}
+.row span{font-size:16px;color:#444959}
+.row small{display:flex;align-items:center;gap:6px;color:#163ec9;font-weight:600}
+.row:hover,.page nav a:hover{color:#173adb}
+@media(prefers-reduced-motion:no-preference){.feature:is(:hover,:focus-visible) i:last-child{transform:translate(15%,-8%) rotateY(-10deg) rotate(16deg)}.row{transition:background .25s,padding .25s}.row:is(:hover,:focus-visible){background:#eef2ff;padding-inline:12px}}
+@media(max-width:700px){.page{padding-top:104px}.row{grid-template-columns:1fr;gap:8px}.stack{display:none}.page nav{display:grid}.page nav a{border-bottom:1px solid #ddd}}

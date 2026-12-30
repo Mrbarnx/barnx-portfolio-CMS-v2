@@ -19,15 +19,10 @@ function enhanceMarquee() {
       item.className = 'techMarqueeItem';
       item.dataset.addedSkill = skill.label;
 
-      const icon = document.createElement('img');
-      icon.src = skill.iconSrc;
-      icon.alt = '';
-      icon.setAttribute('aria-hidden', 'true');
-
       const label = document.createElement('b');
       label.textContent = skill.label;
 
-      item.append(icon, label);
+      item.append(label);
       group.appendChild(item);
     });
 

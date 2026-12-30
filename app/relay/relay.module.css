@@ -1,0 +1,25 @@
+.page{background:#f4f3ed;padding:130px max(6vw,calc((100vw - 1180px)/2)) 64px;color:#161b22}
+.page>a,.page footer a{font-weight:600;color:#163bc7}
+.page small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em}
+.hero,.setup{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center;margin:65px auto}
+.hero h1,.page h2{font:600 clamp(48px,6.6vw,100px)/.98 Arial,sans-serif;letter-spacing:-.08em;margin:26px 0}
+.hero em{color:#153bce;font-family:Georgia,serif;font-weight:400}
+.page h2{font-size:clamp(38px,4vw,58px)}
+.page p{font-size:clamp(17px,1.6vw,21px);line-height:1.45;max-width:44ch;margin-bottom:30px}
+.action{display:inline-block;padding:16px 24px;border-radius:40px;background:#123bdc;color:white;font-weight:600}
+.demo{padding:12% 8%;background:#c2d4ff;border-radius:28px;display:grid;justify-items:center}
+.demo article{display:grid;gap:12px;width:94%;background:#153bce;color:white;padding:24px;transform:rotate(-5deg) translateX(-5%);border-radius:20px;box-shadow:0 10px 24px #061f681f}
+.demo article+article{background:#fff;color:#161b22;transform:rotate(4deg) translateX(4%);margin-top:-6px}
+.demo b{font:600 clamp(23px,2vw,36px)/1.05 Arial;letter-spacing:-.045em}
+.demo span{font-size:14px;font-weight:bold}
+.setup{background:#131b2c;color:white;border-radius:28px;padding:5%;scroll-margin-top:105px}
+.setup span{font-size:17px;letter-spacing:0}
+.setup p{font-size:17px;color:#dce1ea}
+.setup .action{background:#cfef8f;color:#141920}
+.faq{max-width:800px;margin:70px auto}
+.faq details{border-bottom:1px solid #bfc4ca;padding-bottom:10px;line-height:1.65}
+.faq summary{font-weight:600;font-size:19px;padding:14px 0;cursor:pointer}
+.page footer{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid #bfc4ca;padding-top:32px}
+.page footer strong{margin-right:auto}
+@media(max-width:800px){.hero,.setup{grid-template-columns:1fr;gap:36px;margin:36px auto}.page{padding-top:104px}.setup{padding:26px}.hero h1{font-size:13vw}}
+@media(prefers-reduced-motion:no-preference){.demo article{animation:paper .6s backwards ease-out}.demo article+article{animation-delay:.28s}.action{transition:transform .2s}.action:hover{transform:translateY(-4px)}@keyframes paper{from{transform:translateY(36px);opacity:0}}}

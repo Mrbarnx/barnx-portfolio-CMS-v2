@@ -7,6 +7,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getPublishedProjects();
   const staticRoutes = [
     '',
+    '/apps',
+    '/relay',
     '/projects',
     '/resume',
     '/projects/barnx-portfolio-cms',

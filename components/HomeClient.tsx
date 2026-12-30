@@ -5,21 +5,11 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Bot, Code2, Layers3, Rocket, Sparkles, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
+import { Portrait } from './Portrait';
 import { type Project } from '@/data/content';
 import type { ProfessionalContent } from '@/data/professional';
 import { ImpactTeaser } from '@/components/ImpactTeaser';
 import type { PublicSiteSettings } from '@/data/site';
-
-const techCards = [
-  { key: 'react', title: 'React', subtitle: 'UI Libraries', iconSrc: 'https://cdn.simpleicons.org/react/000000', className: 'f1' },
-  { key: 'next', title: 'Next.js', subtitle: 'Full-Stack React', iconSrc: 'https://cdn.simpleicons.org/nextdotjs/000000', className: 'f2' },
-  { key: 'typescript', title: 'TypeScript', subtitle: 'Type Safety', iconSrc: 'https://cdn.simpleicons.org/typescript/000000', className: 'f3' },
-  { key: 'vue', title: 'Vue', subtitle: 'Progressive Framework', iconSrc: 'https://cdn.simpleicons.org/vuedotjs/000000', className: 'f4' },
-  { key: 'automation', title: 'Automation', subtitle: 'n8n · APIs · Workflows', iconSrc: 'https://cdn.simpleicons.org/n8n/000000', className: 'f5' },
-  { key: 'ai', title: 'AI Integrations', subtitle: 'OpenAI · Claude · Gemini', className: 'f6', icon: 'sparkles' },
-  { key: 'frontend', title: 'Software Engineering', subtitle: 'Full-Stack · Product Systems', className: 'f7', icon: 'code' }
-];
 
 const techMarqueeItems = [
   { label: 'React', iconSrc: 'https://cdn.simpleicons.org/react/000000' },
@@ -31,12 +21,6 @@ const techMarqueeItems = [
   { label: 'n8n', iconSrc: 'https://cdn.simpleicons.org/n8n/000000' }
 ];
 
-function TechIcon({ card }: { card: (typeof techCards)[number] }) {
-  if ('iconSrc' in card && card.iconSrc) return <img src={card.iconSrc} alt="" aria-hidden="true" />;
-  if ('icon' in card && card.icon === 'sparkles') return <Sparkles aria-hidden="true" />;
-  return <Code2 aria-hidden="true" />;
-}
-
 export function HomeClient({ projects, settings, professional }: { projects: Project[]; settings: PublicSiteSettings; professional: ProfessionalContent }) {
   const publicCapabilities = professional.capabilities.filter(item=>item.published).sort((a,b)=>a.sortOrder-b.sortOrder);
   const publicExperience = professional.experience.filter(item=>item.published).sort((a,b)=>a.sortOrder-b.sortOrder);
@@ -44,15 +28,7 @@ export function HomeClient({ projects, settings, professional }: { projects: Pro
   const about = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    const lenis = new Lenis({ duration: 1.05 });
-    let raf = 0;
-    const loop = (time: number) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
-  }, []);
-
-  useEffect(() => {
+useEffect(() => {
     const desktop = window.matchMedia('(min-width: 901px)');
     let raf = 0;
     let currentIndex = -1;
@@ -107,43 +83,22 @@ export function HomeClient({ projects, settings, professional }: { projects: Pro
   };
 
   return <main>
-    <section className="hero heroReference">
-      <div className="heroGrid" />
-      <motion.div className="heroCopy" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: [0.22, 1, 0.36, 1] }}>
-        <span className="availability"><i aria-hidden="true" />{settings.availability}</span>
-        <h1 className="kineticTitle"><motion.span initial={{y:'110%'}} animate={{y:0}} transition={{duration:.72,delay:.05,ease:[.22,1,.36,1]}}>Hi, I’m</motion.span><br/><motion.strong initial={{y:'110%'}} animate={{y:0}} transition={{duration:.82,delay:.13,ease:[.22,1,.36,1]}}>Barnabas Mikel.</motion.strong></h1>
-        <p><strong className="professionalTitle">{professional.profile.title}</strong>{professional.profile.positioningStatement}</p>
-        <div className="heroActions">
-          <Link className="button black" href="/projects">View Projects <ArrowRight/></Link>
-          <Link className="button" href="/barnx-studio">Explore Barnx Studio <ArrowRight/></Link>
-        </div>
-        <div className="heroStats">
-          <div><Code2/><b>42</b><span>Healthcare screens built</span></div>
-          <div><Rocket/><b>21</b><span>SocialFi screens designed & coded</span></div>
-          <div><Sparkles/><b>3+</b><span>Years building web products</span></div>
-        </div>
-      </motion.div>
-
-      <div className="heroVisual" aria-hidden="true">
-        <motion.img className="heroPhotoCutout" src="/photos/hero-exact.svg" alt="" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .08, ease: [0.22, 1, 0.36, 1] }}/>
-        {techCards.map((card,index)=><motion.div className={`floatCard ${card.className}`} animate={{ y: [0,index%2?3:-3,0] }} transition={{ duration:6+index*.28,repeat:Infinity,ease:'easeInOut' }} key={card.key}><span className="techIcon"><TechIcon card={card}/></span><div><b>{card.title}</b><small>{card.subtitle}</small></div></motion.div>)}
-      </div>
-    </section>
-
+    <Portrait availability={settings.availability}/>
     <section className="techStrip techMarquee" aria-label="Technology stack">
       <div className="techMarqueeTrack">
         {[0,1].map((copyIndex)=><div className="techMarqueeGroup" aria-hidden={copyIndex === 1} key={copyIndex}>
-          {techMarqueeItems.map((item)=><span className="techMarqueeItem" key={`${copyIndex}-${item.label}`}><img src={item.iconSrc} alt="" aria-hidden="true"/><b>{item.label}</b></span>)}
+          {techMarqueeItems.map((item)=><span className="techMarqueeItem" key={`${copyIndex}-${item.label}`}><b>{item.label}</b></span>)}
         </div>)}
       </div>
     </section>
 
     <motion.section className="capabilitiesTeaser" initial={{opacity:0,y:38}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.78,ease:[.22,1,.36,1]}}>
-      <div className="sectionHead"><div><span className="eyebrow">CAPABILITIES</span><h2>What I can help build.</h2><p>A focused introduction to the services I offer and the technical skills behind the work.</p></div><Link className="button" href="/capabilities">Choose services or skills <ArrowRight/></Link></div>
+      <div className="sectionHead"><div><span className="eyebrow">CAPABILITIES</span><h2>What I can help build.</h2><p>{professional.profile.positioningStatement}</p></div><Link className="button" href="/capabilities">Choose services or skills <ArrowRight/></Link></div>
       <div className="capabilityPreviewGrid">{publicCapabilities.slice(0,3).map((item,index)=>{const Icon=[Code2,Layers3,Bot][index]??Code2;return <article key={item.title}><Icon/><span>{String(index+1).padStart(2,'0')}</span><h3>{item.title}</h3><p>{item.summary}</p></article>})}</div>
     </motion.section>
 
     <ImpactTeaser/>
+    <div className="workEvidence"><span>42 healthcare screens built</span><span>21 SocialFi screens designed and coded</span><span>3+ years building web products</span></div>
 
     <section className="aboutSection" ref={about}>
       <div className="aboutVisual mobileStoryTap" onClick={advanceMobileStory}>
@@ -154,9 +109,9 @@ export function HomeClient({ projects, settings, professional }: { projects: Pro
     </section>
 
     <section className="featured"><div className="sectionHead"><div><span className="eyebrow">FEATURED WORK</span><h2>Selected Projects</h2><p>Real builds showing software engineering, product thinking, AI integration and automation capability.</p></div><Link className="button" href="/projects">View all projects <ArrowRight/></Link></div><div className="projectGrid">{projects.filter(p=>p.caseStudyEnabled!==false||p.live).slice(0,3).map(p=>{const label={public_build:'Public Build',client_work:'Client Work',private_project:'Case Study',template:'Template'}[p.projectType??'private_project'];return <Link className="projectCard" href={p.caseStudyEnabled!==false?`/projects/${p.slug}`:p.live||'/projects'} key={p.slug}><div className={`projectVisual ${p.tone}${p.coverImage?' hasCover':''}`}><div className="browser"><i/><i/><i/></div>{p.coverImage?<img className="projectCoverImage" src={p.coverImage.url} alt={p.coverImage.alt}/>:<><strong>{p.display}</strong><small>{p.visualSubtitle}</small></>}</div><div className="projectBody"><span>{label} · {p.status}</span><h3>{p.title}</h3><p>{p.short}</p><div className="tags">{p.tech.slice(0,4).map(t=><b key={t}>{t}</b>)}</div><em>View project →</em></div></Link>})}</div></section>
-    <section className="experience"><div className="sectionHead"><div><span className="eyebrow">EXPERIENCE</span><h2>Professional progression.</h2><p>Selected roles, responsibilities and the work behind each chapter.</p></div><Link className="button" href="/experience">View full experience <ArrowRight/></Link></div>{publicExperience.map(x=><Link className="experienceLink" href={`/experience#${x.slug}`} key={x.slug}><time>{x.date}</time><div><h3>{x.role} · {x.company}</h3><p>{x.lead}</p></div><ArrowRight/></Link>)}</section>
+    <section className="experience"><div className="sectionHead"><div><span className="eyebrow">EXPERIENCE</span><h2>Where I’ve worked.</h2><p>Selected roles, responsibilities and the work behind each chapter.</p></div><Link className="button" href="/experience">View full experience <ArrowRight/></Link></div>{publicExperience.map(x=><Link className="experienceLink" href={`/experience#${x.slug}`} key={x.slug}><time>{x.date}</time><div><h3>{x.role} · {x.company}</h3><p>{x.lead}</p></div><ArrowRight/></Link>)}</section>
     <section className="focus"><div><span className="eyebrow light">CURRENT FOCUS</span><h2>Software engineering.<br/>AI and automation.</h2></div><div className="focusCards"><article><Code2/><h3>Strongest now</h3><p>Full-stack applications, product interfaces, backend systems, databases, APIs and dependable software delivery.</p></article><article><Zap/><h3>Growing deeper</h3><p>AI-powered applications, API integrations, workflow automation, n8n, cloud deployment and DevOps practices.</p></article></div></section>
-    <Newsletter/>
+    <Contact/>
 
     <style jsx global>{`
       .navWrap{position:fixed;inset:0 0 auto 0;z-index:60;padding:30px 0 0;background:transparent;border:0}.navWrap.scrolled{background:rgba(255,255,255,.92);border-bottom:1px solid rgba(0,0,0,.05);backdrop-filter:blur(14px)}.nav{position:relative;width:min(1172px,calc(100% - 48px));max-width:1172px;min-height:54px;margin:0 auto;padding:0}.logo{display:inline-flex;align-items:center;gap:9px;font-size:28px;font-weight:800;letter-spacing:-.04em;color:#090909}.logo .logoMark{width:34px;height:42px;object-fit:contain;display:block}.logo span{display:block}.navLinks{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:70px}.navLinks a{padding:10px 0 16px;color:#0b0b0b;font-size:14px;font-weight:600}.navLinks a::after{left:50%;bottom:3px;width:50px;height:1.5px;transform:translateX(-50%) scaleX(0);transform-origin:center;background:#0b0b0b}.navLinks a.active::after{transform:translateX(-50%) scaleX(1)}.navRight .resume{display:none}
@@ -174,4 +129,4 @@ export function HomeClient({ projects, settings, professional }: { projects: Pro
   </main>;
 }
 
-function Newsletter(){const[email,setEmail]=useState('');const[done,setDone]=useState(false);return <section className="newsletter"><div className="mailIcon">✉</div><div><span className="eyebrow">BARNX NOTES</span><h2>Let’s build something amazing together.</h2><p>Occasional updates on projects, lessons, resources and behind-the-scenes builds.</p></div><form onSubmit={e=>{e.preventDefault();if(email.includes('@'))setDone(true)}}><div><input aria-label="Email address" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Enter your email" type="email" required/><button>{done?'Subscribed ✓':'Subscribe →'}</button></div><small>{done?'Frontend preview complete — backend newsletter comes in the next phase.':'No spam. Unsubscribe anytime.'}</small></form></section>}
+function Contact(){return <section className="newsletter"><div><span className="eyebrow">WORK WITH ME</span><h2>What would you stop doing by hand?</h2><p>Walk me through one task. I’ll help you decide whether to connect your tools or build something new.</p></div><Link href="/quote" className="button black">Tell me about it <ArrowRight/></Link></section>}

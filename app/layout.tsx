@@ -5,6 +5,7 @@ import './globals.css';
 import './layout-repair.css';
 import './service-showrooms.css';
 import './motion-system.css';
+import './finish.css';
 import { SiteShell } from '@/components/SiteShell';
 import { TechMarqueeEnhancer } from '@/components/TechMarqueeEnhancer';
 import { site } from '@/data/site';
@@ -27,11 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
   const [settings, professional] = await Promise.all([getPublicSiteSettings(), getProfessionalContent()]);
-  const personSchema = { '@context': 'https://schema.org', '@type': 'Person', name: site.person, url: site.url, email: `mailto:${settings.email}`, jobTitle: professional.profile.title, description: professional.profile.positioningStatement, sameAs: [settings.github, settings.linkedin, settings.x], knowsAbout: ['Software Engineering', 'Full-Stack Development', 'React', 'Vue.js', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'AI Engineering', 'API Integration', 'Business Automation'] };
+  const personSchema = { '@context': 'https://schema.org', '@type': 'Person', name: site.person, url: site.url, email: `mailto:${settings.email}`, jobTitle: professional.profile.title, description: professional.profile.positioningStatement, sameAs: [settings.github, settings.linkedin, settings.x.toLowerCase()==='https://x.com/mrbarnx'?site.x:settings.x, 'https://www.instagram.com/mrbarn_x/'], knowsAbout: ['Software Engineering', 'Full-Stack Development', 'React', 'Vue.js', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'AI Engineering', 'API Integration', 'Business Automation'] };
   return (
     <html lang="en">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replaceAll('<', '\\u003c') }} />
         <SiteShell settings={settings}>{children}</SiteShell>
         <TechMarqueeEnhancer/>
         <FirstPartyAnalytics />
