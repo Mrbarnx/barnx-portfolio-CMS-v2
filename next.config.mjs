@@ -4,6 +4,11 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./public/downloads/*.md'],
   },
+  async redirects() {
+    // Keep the product address separate from CMS and API routes.
+    return [{ source: '/:path*', has: [{type:'host', value:'relay\\.barnx\\.xyz'}],
+      destination:'https://barnx.indevs.in/relay', permanent:false }];
+  },
   async headers() {
     const securityHeaders = [
       { key: 'Content-Security-Policy', value: "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" },
