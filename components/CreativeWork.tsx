@@ -23,7 +23,7 @@ function Study({item}:{item:typeof studies[number]}){
         </span>}
         {id==='type' && <span className={s.words}><b>Make it</b><strong>m<i/>ve.</strong></span>}
         {id==='signal' && <span className={s.track}>
-          <span className={s.wave}>{Array.from({length:38},(_,i)=><i key={i} style={{height:(12+72*Math.sin(i*.4)**2*Math.sin(i*.21)**2)+'%',animationDelay:(i*.022)+'s'}}/>)}</span>
+          <span className={s.wave}>{Array.from({length:38},(_,i)=><i key={i} style={{height:Number((12+72*Math.sin(i*.4)**2*Math.sin(i*.21)**2).toFixed(3))+'%',animationDelay:(i*22/1000)+'s'}}/>)}</span>
           <b>Meet me at eleven.</b>
         </span>}
       </span>

@@ -1,3 +1,4 @@
+import ExtraGuideRoadmapLink from './ExtraGuideRoadmapLink';
 import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import styles from './docker-learning.module.css';
@@ -59,7 +60,7 @@ export default function DockerFundamentalsPage(){return <main className={`page $
   <section className={styles.skillsStrip}><span>TOOLS YOU'LL PRACTICE</span><div className={styles.skillLogos}>{tools.map(([name,src])=><div className={styles.skillLogo} key={name}><img src={src} alt="" aria-hidden="true"/><strong>{name}</strong></div>)}</div></section>
 
   <div className={styles.appLayout}>
-    <aside className={styles.sidebar}><span className={styles.sidebarTitle}>ROADMAP</span><a href="#week-1">Week 1 <span>Foundations</span></a><a href="#week-2">Week 2 <span>Build</span></a><a href="#week-3">Week 3 <span>Compose + DB</span></a><a href="#project">Project <span>Docker Student API</span></a><a href="#debugging">Debugging <span>Don't guess</span></a><a href="#skills">Skills <span>What you can claim</span></a><a href="#guide">Guide <span>Download .md</span></a></aside>
+    <aside className={styles.sidebar}><span className={styles.sidebarTitle}>ROADMAP</span><a href="#week-1">Week 1 <span>Foundations</span></a><a href="#week-2">Week 2 <span>Build</span></a><a href="#week-3">Week 3 <span>Compose + DB</span></a><a href="#project">Project <span>Docker Student API</span></a><a href="#debugging">Debugging <span>Don't guess</span></a><a href="#skills">Skills <span>What you can claim</span></a><ExtraGuideRoadmapLink/><a href="#guide">Guide <span>Download .md</span></a></aside>
 
     <div className={styles.content}>
       <section className={styles.introCard}><span className="eyebrow">HOW THIS PATH TEACHES</span><h2>Small explanations. Real commands. One checkpoint at a time.</h2><p>Every lesson follows the same pattern so beginners know exactly what to do next. Do not memorize commands blindly—understand what they are asking Docker to do.</p><div className={styles.learningPattern}>{['Concept','Simple explanation','Command / code','Breakdown','Plain English','Why it matters','Practice','Checkpoint'].map(x=><span key={x}>{x}</span>)}</div></section>

@@ -1,11 +1,9 @@
 import styles from './extra-resource.module.css';
-import ExtraGuideRoadmapLink from './ExtraGuideRoadmapLink';
 
 const guideUrl='/downloads/docker-practical-learning-guide-v3.pdf';
 
 export default function DockerFundamentalsLayout({children}:{children:React.ReactNode}){
   return <>
-    <ExtraGuideRoadmapLink/>
     <div className={styles.wrap} id="extra-guide">
       <section className={styles.card} aria-label="Extra Docker learning resource">
         <div>

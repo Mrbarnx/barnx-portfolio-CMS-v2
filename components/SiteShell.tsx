@@ -130,6 +130,5 @@ export function SiteShell({children,settings}:{children:React.ReactNode;settings
     <PortfolioHeader path={path}/>
     {path === '/' ? children : <div className="folio" data-family={path.split('/')[1]}>{children}</div>}
     <PortfolioFooter settings={settings}/>
-    <style jsx global>{`.techMarquee::before{content:'SKILLS / TOOLS I WORK WITH';display:block;width:100%;padding:0 0 10px 4px;color:#777;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.2}`}</style>
   </>;
 }

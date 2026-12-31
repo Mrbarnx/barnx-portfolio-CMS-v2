@@ -112,3 +112,6 @@ header[data-scrolled=false][data-home] a[href="/resume"][aria-current]{color:#ff
  .portfolioHome .capabilityPreviewGrid article:hover>svg{transform:translateY(-4px) rotate(-8deg)}
  .folio [class*="services_grid"]>article:focus-within,.folio [class*="services_grid"]>article:hover{border-color:#123ff5;transform:translateY(-3px)}
 }
+
+/* Keep global tool headings in the stylesheet through route changes. */
+.techMarquee::before{content:'SKILLS / TOOLS I WORK WITH';display:block;width:100%;padding:0 0 10px 4px;color:#777;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.2}
