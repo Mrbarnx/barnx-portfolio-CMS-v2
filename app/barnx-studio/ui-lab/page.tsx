@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { CategoryResourceGrid } from '../CategoryResourceGrid';
 import { getPublishedStudioResourcesForCategory } from '@/lib/cms/publicStudio';
@@ -13,6 +14,7 @@ export default async function UiLabPage() {
     <section className="resourceHero">
       <div className="resourceIcon huge">◫</div>
       <span className="eyebrow">BARNX UI LAB · FREE</span>
+      <EditionArt kind="ui-lab"/>
       <h1>Interfaces you can watch, understand and rebuild.</h1>
       <p>Website, app and interface demos will live here with a short explanation, build prompt and practical tutorial instead of a public repository or preview link.</p>
     </section>

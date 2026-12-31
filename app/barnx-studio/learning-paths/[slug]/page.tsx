@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPublishedLearningPath } from '@/lib/cms/publicStudio';
@@ -14,6 +15,7 @@ export default async function CmsLearningPathPage({ params }: { params: Promise<
     <section className="resourceHero">
       <div className="resourceIcon huge">↗</div>
       <span className="eyebrow">{path.difficulty || 'LEARNING PATH'} · {path.estimatedDuration || 'SELF-PACED'}</span>
+      <EditionArt kind="learning-paths"/>
       <h1>{path.title}</h1><p>{path.description || path.summary}</p>
     </section>
     <section className="studioLibrary">

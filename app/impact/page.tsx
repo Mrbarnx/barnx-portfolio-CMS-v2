@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ImpactArchive } from './ImpactArchive';
@@ -23,7 +24,8 @@ export default async function ImpactPage() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <span>PROBLEM → DECISION → SYSTEM → EVIDENCE</span>
-        <h1>Real problems. Thoughtful systems. Verifiable outcomes.</h1>
+        <EditionArt kind="impact"/>
+      <h1>Real problems. Thoughtful systems. Verifiable outcomes.</h1>
         <p>
           A closer look at how I investigate business problems, choose the right technical response and document the proof behind the work.
         </p>

@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { CategoryResourceGrid } from '../CategoryResourceGrid';
 import { getPublishedStudioResourcesForCategory } from '@/lib/cms/publicStudio';
@@ -13,6 +14,7 @@ export default async function VisualAssetsPage() {
     <section className="resourceHero">
       <div className="resourceIcon huge">◇</div>
       <span className="eyebrow">VISUAL ASSETS · FREE</span>
+      <EditionArt kind="visual-assets"/>
       <h1>Reusable visuals for modern interfaces.</h1>
       <p>A growing collection for 3D objects, motion assets and design resources, each with a short explanation and usage guidance.</p>
     </section>

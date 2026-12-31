@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ProjectCard } from '@/components/ProjectArchive';
@@ -20,6 +21,7 @@ export function WebDesignOutcomePage({ projects, requestHref }: { projects: Arch
 
     <section className={styles.hero}>
       <span className="eyebrow">WEB DESIGN & DEVELOPMENT</span>
+      <EditionArt kind="services"/>
       <h1>Websites built around business outcomes.</h1>
       <p>I design and develop websites that help businesses build trust, generate leads, simplify bookings, explain their services and sell more effectively.</p>
       <div className={styles.actions}><a className="button black" href={requestHref}>Request this service <ArrowRight/></a><a className="button" href="#selected-work">View website projects</a></div>

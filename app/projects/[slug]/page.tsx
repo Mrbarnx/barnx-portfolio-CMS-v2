@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -24,6 +25,7 @@ export default async function ProjectDetail({params}:{params:Promise<{slug:strin
     <Link className="back" href="/projects">← All projects</Link>
     <section className="caseHero">
       <span className="eyebrow">{p.category} · {typeLabel}</span>
+      <EditionArt kind={p.slug}/>
       <h1>{p.title}</h1><p>{p.overview}</p>
       <div className="caseLinks">
         {p.interactivePreview&&p.live?<a href="#interactive-preview">Try the experience ↓</a>:null}

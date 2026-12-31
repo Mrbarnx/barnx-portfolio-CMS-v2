@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export default function BarnxPortfolioCmsCaseStudy() {
 
     <section className={styles.hero}>
       <span className="eyebrow">FULL-STACK CMS · PRODUCTION</span>
+      <EditionArt kind="barnx-portfolio-cms"/>
       <h1>Barnx Portfolio CMS</h1>
       <p>Built a production portfolio CMS using Next.js and Supabase, with authenticated content management, media storage, draft/publish workflows, first-party analytics, privacy controls and automated deployments.</p>
       <div className={styles.actions}>

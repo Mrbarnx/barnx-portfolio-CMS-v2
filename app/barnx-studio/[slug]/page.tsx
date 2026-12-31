@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getPublishedStudioResource } from '@/lib/cms/publicStudio';
@@ -10,7 +11,8 @@ export default async function ResourceDetail({params}:{params:Promise<{slug:stri
   if(!r)notFound();
   return <main className="page resourceDetail">
     <Link className="back" href="/barnx-studio">← Barnx Studio</Link>
-    <section className="resourceHero"><div className="resourceIcon huge">{r.icon}</div><span className="eyebrow">{r.type} · {r.free?'FREE':'PREMIUM'}</span><h1>{r.title}</h1><p>{r.description}</p>
+    <section className="resourceHero"><div className="resourceIcon huge">{r.icon}</div><span className="eyebrow">{r.type} · {r.free?'FREE':'PREMIUM'}</span><EditionArt kind="barnx-studio"/>
+      <h1>{r.title}</h1><p>{r.description}</p>
       <div className="promptActions">
         {r.download?<a className="button black" href={r.download} target="_blank" rel="noreferrer">Preview file ↗</a>:null}
         {r.download?<a className="button" href={r.download} download>Download resource ↓</a>:null}

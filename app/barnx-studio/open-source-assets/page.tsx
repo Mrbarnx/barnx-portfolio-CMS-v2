@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { CategoryResourceGrid } from '../CategoryResourceGrid';
 import { getPublishedStudioResourcesForCategory } from '@/lib/cms/publicStudio';
@@ -15,6 +16,7 @@ export default async function OpenSourceAssetsPage() {
     <section className="resourceHero">
       <div className="resourceIcon huge">⌘</div>
       <span className="eyebrow">OPEN SOURCE ASSETS · FREE</span>
+      <EditionArt kind="open-source-assets"/>
       <h1>Reusable code and developer assets.</h1>
       <p>Small practical resources you can inspect, understand and adapt for your own projects.</p>
     </section>

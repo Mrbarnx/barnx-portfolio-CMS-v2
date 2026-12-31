@@ -13,70 +13,9 @@ function TikTokSocial(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path
 
 export function Logo(){return <Link href="/" className="logo"><img className="logoMark" src="/brand/barnx-mark-exact.svg" alt="" aria-hidden="true"/><span>Barnx</span></Link>}
 
-function OriginalSiteShell({children,settings}:{children:React.ReactNode;settings:PublicSiteSettings}){
-  const path=usePathname();
-  const[open,setOpen]=useState(false);
-  const[scrolled,setScrolled]=useState(false);
-  useEffect(()=>{const f=()=>setScrolled(scrollY>20);addEventListener('scroll',f);f();return()=>removeEventListener('scroll',f)},[]);
-  if(path.startsWith('/admin')) return <>{children}</>;
-  return <>
-    <header className={`navWrap ${scrolled?'scrolled':''}`}>
-      <nav className="nav">
-        <Logo/>
-        <div className="navLinks">{nav.map(([n,h])=><Link className={(h==='/'?path===h:path.startsWith(h))?'active':''} href={h} key={h}>{n}</Link>)}</div>
-        <div className="navRight"><Link className="resume" href="/resume">Résumé ↓</Link><button className="mobileButton" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<Close/>:<Menu/>}</button></div>
-      </nav>
-      {open&&<div className="mobileMenu">{nav.map(([n,h])=><Link onClick={()=>setOpen(false)} href={h} key={h}>{n}</Link>)}<Link onClick={()=>setOpen(false)} href="/resume">View résumé ↓</Link></div>}
-    </header>
-    {children}
-    <footer>
-      <div className="footerGrid">
-        <div>
-          <Logo/>
-          <p>Full-stack software, AI-powered systems, API integrations and practical business automation.</p>
-          <div className="socials">
-            <a href="https://www.instagram.com/mrbarn_x/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a>
-            <a href={settings.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
-            <a href={settings.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a>
-            <a href={settings.x.toLowerCase()==="https://x.com/mrbarnx"?"https://x.com/mrbarnxx":settings.x} target="_blank" rel="noreferrer" aria-label="X"><XSocial/></a>
-            <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok"><TikTokSocial/></a>
-            <a href={`mailto:${settings.email}`} aria-label="Email"><Mail/></a>
-          </div>
-        </div>
-        <div><b>Navigation</b><Link href="/">Home</Link><Link href="/projects">Projects</Link><Link href="/capabilities">Capabilities</Link><Link href="/services">Services</Link><Link href="/skills">Skills</Link><Link href="/experience">Experience</Link><Link href="/impact">Impact</Link><Link href="/barnx-studio">Barnx Studio</Link></div>
-        <div><b>Resources</b><Link href="/resume">Résumé</Link><Link href="/barnx-studio">Free resources</Link><Link href="/quote">Request a quote</Link></div>
-        <div><b>Let's connect</b><a href={`mailto:${settings.email}`}>{settings.email}</a><span>{settings.location}</span></div>
-      </div>
-      <div className="copyright">© 2026 Barnx. Built with Next.js.</div>
-    </footer>
-    <style jsx global>{`
-      .techMarquee::before {
-        content: 'SKILLS / TOOLS I WORK WITH';
-        display: block;
-        width: 100%;
-        padding: 0 0 10px 4px;
-        color: #777;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: .12em;
-        line-height: 1.2;
-      }
-      @media (min-width: 768px) {
-        .navWrap .navRight .resume { display: inline-flex !important; }
-      }
-      @media (max-width: 767px) {
-        .navWrap .navLinks { display: none !important; }
-        .navWrap .navRight .resume { display: none !important; }
-        .navWrap .mobileButton { display: grid !important; place-items: center; }
-        .navWrap .nav { justify-content: space-between !important; }
-      }
-    `}</style>
-  </>;
-}
-
 const primarySections = [...nav, ['Résumé','/resume']];
 const footerGroups = [
-  { title: 'Explore', links: [['Home','/'],['Projects','/projects'],['Impact','/impact'],['Experience','/experience']] },
+  { title: 'Explore', links: [['Home','/'],['Projects','/projects'],['Impact','/impact'],['Experience','/experience'],['Creative work','/creative']] },
   { title: 'Work with me', links: [['Capabilities','/capabilities'],['Services','/services'],['Skills','/skills'],['Request a quote','/quote']] },
   { title: 'Resources', links: [['Barnx Studio','/barnx-studio'],['Product index','/apps'],['Resource library','/barnx-studio/resources'],['Résumé','/resume']] },
 ];
@@ -187,11 +126,9 @@ function PortfolioFooter({settings}:{settings:PublicSiteSettings}){
 export function SiteShell({children,settings}:{children:React.ReactNode;settings:PublicSiteSettings}){
   const path=usePathname();
   if (path==='/admin' || path.startsWith('/admin/')) return <>{children}</>;
-  // Keep project detail and demo routes on their existing shell so embedded previews and their controls stay untouched.
-  if(path.startsWith('/projects/')) return <OriginalSiteShell settings={settings}>{children}</OriginalSiteShell>;
   return <>
     <PortfolioHeader path={path}/>
-    {children}
+    {path === '/' ? children : <div className="folio" data-family={path.split('/')[1]}>{children}</div>}
     <PortfolioFooter settings={settings}/>
     <style jsx global>{`.techMarquee::before{content:'SKILLS / TOOLS I WORK WITH';display:block;width:100%;padding:0 0 10px 4px;color:#777;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.2}`}</style>
   </>;

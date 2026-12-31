@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { PromptLibraryBrowser } from '@/components/PromptLibraryBrowser';
 import { getPublishedPromptCategories, getPublishedPrompts } from '@/lib/cms/publicStudio';
@@ -12,7 +13,8 @@ export default async function PromptLibraryPage(){const [categories,promptLibrar
   <section className={`resourceHero ${styles.hero}`}>
     <div className="resourceIcon huge">✦</div>
     <span className="eyebrow">AI PROMPT LIBRARY · FREE</span>
-    <h1>Prompts that help you build with AI more deliberately.</h1>
+    <EditionArt kind="prompts"/>
+      <h1>Prompts for building software.</h1>
     <p>Practical prompts and engineering frameworks for developers and vibe coders. Pick a prompt, understand what it does, copy it, and use the short guide to get better results.</p>
   </section>
   <section className={`studioLibrary ${styles.library}`}>

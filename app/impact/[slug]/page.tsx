@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -30,7 +31,8 @@ export default async function ImpactStoryPage({ params }: { params: Promise<{ sl
           <span>{impactVisibilityLabels[story.visibility]}</span>
           <span>{story.status.replaceAll('_', ' ')}</span>
         </div>
-        <h1>{story.title}</h1>
+        <EditionArt kind="impact"/>
+      <h1>{story.title}</h1>
         <p>{story.summary}</p>
         {isConcept ? <p className={styles.disclosure}>Independently created work, not a client commission. Demonstrated functionality is separate from measured business impact.</p> : null}
       </section>

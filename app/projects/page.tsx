@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import { ProjectArchive } from '@/components/ProjectArchive';
 import { getPublishedProjects } from '@/lib/cms/publicProjects';
@@ -20,7 +22,9 @@ export default async function ProjectsPage() {
   return <main className="page">
     <section className="pageHero">
       <span className="eyebrow">PROJECT ARCHIVE</span>
-      <h1>Products, interfaces<br/>and intelligent systems.</h1>
+      <EditionArt kind="projects"/>
+      <h1>Selected builds.</h1>
+      <Link href="/creative" className="button black">Motion, editing &amp; UI design ↗</Link>
     </section>
     <ProjectArchive projects={projects} />
   </main>;

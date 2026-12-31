@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -40,6 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <Link className={styles.back} href="/services">← All services</Link>
     <section className={styles.hero}>
       <span className="eyebrow">SERVICE {service.number}</span>
+      <EditionArt kind={service.slug}/>
       <h1>{service.title}</h1>
       <p>{service.lead}</p>
       <div className={styles.actions}><a className="button black" href={requestHref}>Request this service <ArrowRight/></a><a className="button" href="#selected-work">See related work</a></div>

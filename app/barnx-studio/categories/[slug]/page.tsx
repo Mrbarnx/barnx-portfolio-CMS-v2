@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -31,6 +32,7 @@ export default async function StudioCategoryPage({ params }: { params: Promise<{
     <section className="resourceHero">
       <div className="resourceIcon huge">{category.icon}</div>
       <span className="eyebrow">{category.meta}</span>
+      <EditionArt kind="categories"/>
       <h1>{category.title}</h1>
       <p>{category.short}</p>
     </section>

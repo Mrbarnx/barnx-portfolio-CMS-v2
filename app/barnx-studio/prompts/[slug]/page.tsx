@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PromptActions } from '@/components/PromptActions';
@@ -20,6 +21,7 @@ export default async function PromptDetail({params}:{params:Promise<{slug:string
     <section className={`resourceHero ${styles.detailHero}`}>
       <div className="resourceIcon huge">{prompt.number}</div>
       <span className="eyebrow">{prompt.category.toUpperCase()} · PROMPT</span>
+      <EditionArt kind="prompts"/>
       <h1>{prompt.title}</h1>
       <p>{prompt.description}</p>
       <div className={styles.actions}><PromptActions prompt={promptText} download={prompt.download}/></div>

@@ -1,4 +1,5 @@
 'use client';
+import { EditionArt } from '@/components/EditionArt';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -68,7 +69,7 @@ export function ProjectCard({ project }: { project: ArchiveProject }) {
     <div className="browser"><i/><i/><i/></div>
     {project.coverImage
       ? <img className="projectCoverImage" src={project.coverImage.url} alt={project.coverImage.alt}/>
-      : <><strong>{project.display}</strong><small>{project.visualSubtitle}</small></>}
+      : <><EditionArt kind={project.slug}/><strong>{project.display}</strong><small>{project.visualSubtitle}</small></>}
   </div>;
 
   useEffect(() => {

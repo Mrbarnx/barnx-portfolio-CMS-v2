@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { getPublishedLearningPaths } from '@/lib/cms/publicStudio';
 
@@ -10,7 +11,8 @@ export default async function LearningPathsPage(){const paths=await getPublished
   <section className="resourceHero">
     <div className="resourceIcon huge">↗</div>
     <span className="eyebrow">LEARNING PATHS · FREE</span>
-    <h1>Learn in a clear order.</h1>
+    <EditionArt kind="learning-paths"/>
+      <h1>Learn in a clear order.</h1>
     <p>Curated resources, short Barnx notes and practical steps for skills I am actively learning, testing and applying — organized so you can follow the same path without digging through random links.</p>
   </section>
   <section className="studioLibrary">

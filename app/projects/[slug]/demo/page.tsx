@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -12,7 +13,8 @@ export default async function DemoStory({params}:{params:Promise<{slug:string}>}
   const {slug}=await params;const p=await getPublishedProject(slug);if(!p||p.caseStudyEnabled===false)notFound();
   return <main className="marketingDemoPage">
     <nav><Link href={`/projects/${p.slug}`}>← Full case study</Link><span>BARNX · DEMO STORY</span></nav>
-    <section className="demoStoryHero"><span className="eyebrow">{p.category}</span><h1>{p.title}</h1><p>{p.short}</p>{p.video?.url?<a className="button black" href={p.video.url} target="_blank" rel="noreferrer">Watch the marketing video ▶</a>:<a className="button black" href="#story">View the story ↓</a>}</section>
+    <section className="demoStoryHero"><span className="eyebrow">{p.category}</span><EditionArt kind="demo"/>
+      <h1>{p.title}</h1><p>{p.short}</p>{p.video?.url?<a className="button black" href={p.video.url} target="_blank" rel="noreferrer">Watch the marketing video ▶</a>:<a className="button black" href="#story">View the story ↓</a>}</section>
     <section className="demoStorySequence" id="story">
       <article><span>01 · PROBLEM</span><h2>{p.problem}</h2></article>
       <article><span>02 · SOLUTION</span><h2>{p.solution}</h2></article>

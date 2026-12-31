@@ -6,6 +6,7 @@ import './layout-repair.css';
 import './service-showrooms.css';
 import './motion-system.css';
 import './finish.css';
+import './edition.css';
 import { SiteShell } from '@/components/SiteShell';
 
 import { site } from '@/data/site';

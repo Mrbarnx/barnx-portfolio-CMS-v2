@@ -1,5 +1,6 @@
 'use client';
 
+import { EditionArt } from '@/components/EditionArt';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
@@ -95,7 +96,7 @@ export function ResourceDirectory({ items, initial, standalone = false }: {items
         <p>{filters.collection === skillsCollection ? 'A Barnx collection of skills, setup guides and workflow notes, organized by what you want to build.' : 'Start with a Barnx build, or find the skills and tools to make your own.'}</p>
       </div>
       {!standalone && <Link href="/barnx-studio/resources" className={styles.directoryLink}>Open full library <ArrowUpRight aria-hidden size={16}/></Link>}
-      {standalone && <ArrowDownRight className={styles.headArrow} size={54} strokeWidth={1.2} aria-hidden/>}
+      {standalone && <EditionArt kind="resources"/>}
     </div>
     <div className={styles.quick} aria-label="Start here">
       <button type="button" aria-pressed={filters.collection===skillsCollection} onClick={()=>update({q:'',topic:'all',source:'all',collection:skillsCollection},true)}><span><b>{skillsName}</b><small>Browse the curated skills, tools and workflow notes.</small></span><ArrowRight size={17} aria-hidden/></button>

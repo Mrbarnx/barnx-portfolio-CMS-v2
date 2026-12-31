@@ -1,5 +1,6 @@
 'use client';
 
+import { CreativeWork } from './CreativeWork';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -13,6 +14,10 @@ import type { PublicSiteSettings } from '@/data/site';
 
 
 function ProjectPrint({slug}:{slug:string}){
+  if(slug==='barnix-agency')return <svg className="projectPrint" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#e8ebf0"/>
+    {Array.from({length:14},(_,i)=><path key={i} transform={`translate(${125+i*3} ${91-i*3})`} d="M0 0H75C130 0 135 59 98 75C145 90 136 159 77 159H0ZM42 34V62H68C90 62 90 34 68 34ZM42 94V125H72C95 125 94 94 72 94Z" fillRule="evenodd" fill={i===13?'#0b0c10':'#123ff5'} stroke="#e8ebf0"/>)}
+  </svg>;
   const style = ({'clario-ops':'layers','relay-ai-support':'sound','neatflow-cleaning-automation':'flow'} as Record<string,string>)[slug];
   if(!style)return null;
   return <svg className={'projectPrint '+style} viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -105,6 +110,7 @@ useEffect(() => {
     <ToolBench/>
 
     <section className="featured" id="work"><div className="sectionHead"><div><h2>Selected Projects</h2><p>Explore the interface, the code and the decisions behind each build.</p></div><Link className="button" href="/projects">View all projects <ArrowRight/></Link></div><div className="projectGrid">{projects.filter(p=>p.caseStudyEnabled!==false||p.live).slice(0,3).map(p=>{const label={public_build:'Public Build',client_work:'Client Work',private_project:'Case Study',template:'Template'}[p.projectType??'private_project'];return <Link className="projectCard" href={p.caseStudyEnabled!==false?`/projects/${p.slug}`:p.live||'/projects'} key={p.slug}><div className={`projectVisual ${p.tone}${p.coverImage?' hasCover':''}`}><div className="browser"><i/><i/><i/></div>{p.coverImage?<img className="projectCoverImage" src={p.coverImage.url} alt={p.coverImage.alt}/>:<><ProjectPrint slug={p.slug}/><strong>{p.display}</strong><small>{p.visualSubtitle}</small></>}</div><div className="projectBody"><span>{label} · {p.status}</span><h3>{p.title}</h3><p>{p.short}</p><em>View project →</em></div></Link>})}</div></section>
+    <CreativeWork preview/>
     <motion.section className="capabilitiesTeaser" initial={{opacity:0,y:38}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.78,ease:[.22,1,.36,1]}}>
       <div className="sectionHead"><div><span className="eyebrow">CAPABILITIES</span><h2>What I can help build.</h2><p>{professional.profile.positioningStatement}</p></div><Link className="button" href="/capabilities">Choose services or skills <ArrowRight/></Link></div>
       <div className="capabilityPreviewGrid">{publicCapabilities.slice(0,3).map((item,index)=>{const Icon=[Code2,Layers3,Bot][index]??Code2;return <article key={item.title}><Icon/><span>{String(index+1).padStart(2,'0')}</span><h3>{item.title}</h3><p>{item.summary}</p></article>})}</div>

@@ -9,7 +9,7 @@ import s from './Portrait.module.css';
 const work = [
   ['Apps', 'I build web, mobile and desktop apps for small teams.', '/projects', 'View projects'],
   ['Automation', 'I connect the tools your team uses so you can stop copying data by hand.', '/services', 'Explore services'],
-  ['Motion', 'I turn a new feature into a short film your customers can follow.', '/quote', 'Plan a demo']
+  ['Motion', 'I turn a new feature into a short film your customers can follow.', '/creative', 'Watch my work']
 ];
 
 // Original condensed lettering. Separate paths let the ink settle one glyph at a time.
@@ -24,6 +24,7 @@ function Masthead(){
 }
 
 export function Portrait({availability}:{availability:string}){
+  const [turned, setTurned] = useState(false);
   const [step,setStep]=useState(0);
   const current=((step%3)+3)%3;
   const [name,copy,url,action]=work[current];
@@ -46,7 +47,13 @@ export function Portrait({availability}:{availability:string}){
   return <section ref={stage} className={s.stage} aria-labelledby="identity">
     <div className={s.canvas}>
       <Masthead/>
-      <img className={s.face} width="1122" height="1402" src="/photos/visor.webp" fetchPriority="high" alt="Stylised portrait of Barnabas in a white cap and cobalt lenses"/>
+      <button type="button" className={s.face} aria-pressed={turned}
+        aria-label="Turn portrait" onClick={()=>setTurned(v=>!v)}>
+        <span className={s.turn}>
+          <span className={s.edge} aria-hidden="true"/>
+          <img width="1254" height="1254" src="/photos/visor-wide.webp" fetchPriority="high" draggable={false} alt="Barnabas in a white cap and cobalt lenses"/>
+        </span>
+      </button>
     </div>
     <div className={s.intro}>
       <span className={s.status}><i/>{availability}</span>

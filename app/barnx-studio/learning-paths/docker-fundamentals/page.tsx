@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import styles from './docker-learning.module.css';
 
@@ -49,7 +50,8 @@ export default function DockerFundamentalsPage(){return <main className={`page $
 
   <section className={styles.hero}>
     <div className={styles.heroTop}><div className={styles.dockerMark}><img src="https://cdn.simpleicons.org/docker/000000" alt="Docker"/></div><div className={styles.meta}><span>Beginner</span><span>3-week path</span><span>Free</span><span>Hands-on</span></div></div>
-    <h1>Docker Fundamentals</h1>
+    <EditionArt kind="docker-fundamentals"/>
+      <h1>Docker Fundamentals</h1>
     <p>Learn Docker in a simple order: understand the idea, run the command, break it down in plain English, practice it, then use everything in a real Node.js + PostgreSQL project.</p>
     <div className={styles.actions}><a className={styles.primary} href="#week-1">Start Week 1 →</a><a className={styles.secondary} href="https://github.com/Mrbarnx/docker-student-api" target="_blank" rel="noreferrer">View practice repo ↗</a><a className={styles.secondary} href="/downloads/docker-practical-learning-guide.md" download>Download guide .md ↓</a></div>
   </section>

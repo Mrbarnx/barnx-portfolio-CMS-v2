@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import s from './index.module.css';
@@ -34,7 +35,8 @@ const groups = [
 ];
 export default function Apps(){
  return <main className={s.page}>
-  <header><a href="https://links.barnx.xyz/">← Barnx Links</a><h1>Things I’m building<span>.</span></h1>
+  <header><a href="https://links.barnx.xyz/">← Barnx Links</a><EditionArt kind="apps"/>
+      <h1>Things I’m building<span>.</span></h1>
   <p>Try a preview, explore a working product or ask about a prototype.</p>
   <nav>{groups.map(g=><a href={'#'+g.id} key={g.id}>{g.title} ↓</a>)}</nav></header>
   <Link className={s.feature} href="/relay"><div><small>FEATURED / EARLY ACCESS</small><h2>Barnx Relay</h2><p>Keep the reason you saved that clip. Bring the link, your note and the next step back to your PC.</p><strong>See how it works ↗</strong></div><div className={s.stack} aria-hidden="true"><i/><i/><i>↗</i></div></Link>

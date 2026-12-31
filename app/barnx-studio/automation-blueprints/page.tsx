@@ -1,3 +1,4 @@
+import { EditionArt } from '@/components/EditionArt';
 import Link from 'next/link';
 import { CategoryResourceGrid } from '../CategoryResourceGrid';
 import { getPublishedStudioResourcesForCategory } from '@/lib/cms/publicStudio';
@@ -13,6 +14,7 @@ export default async function AutomationBlueprintsPage() {
     <section className="resourceHero">
       <div className="resourceIcon huge">⚡</div>
       <span className="eyebrow">AUTOMATION BLUEPRINTS · FREE</span>
+      <EditionArt kind="automation-blueprints"/>
       <h1>Practical workflows you can learn from and adapt.</h1>
       <p>Simple automation blueprints with clear structure, use cases and implementation notes.</p>
     </section>
