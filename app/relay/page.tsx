@@ -1,24 +1,23 @@
 import Link from 'next/link';
+import Example from './Example';
+import {ArrowDown, Layers} from 'lucide-react';
 import s from './relay.module.css';
 
 export const metadata = {title:'Barnx Relay · Windows setup',description:'Keep useful links, files and the reason you saved them together on your PC.',alternates:{canonical:'/relay'}};
 export default function Relay(){
  return <main className={s.page}>
-   <Link href="/apps">← Product index</Link>
+   <div className={s.brand}><strong><Layers aria-hidden/> Barnx Relay</strong><Link href="/apps">Product index ↗</Link></div>
    <div className={s.hero}>
     <section>
-     <small>BARNX RELAY / WINDOWS PILOT</small>
-     <h1>Save the idea.<br/><em>Keep the why.</em></h1>
-     <p>Ever found a saved clip and forgotten what you wanted to try? Keep your note beside the source and turn it into a short study brief on your PC.</p>
-     <a className={s.action} href="#setup">See the setup offer ↓</a>
+     <small>Personal study inbox &nbsp; / &nbsp; Windows pilot</small>
+     <h1>Save the clip.<br/>Keep the <em>why.</em></h1>
+     <p>Leave a question beside a link, screenshot or file. Relay keeps them together on your PC so you can pick up the idea and try it in your own work.</p>
+     <a className={s.action} href="#setup">See the setup offer <ArrowDown size={18} aria-hidden/></a>
     </section>
-    <div className={s.demo} aria-label="Illustrative example">
-      <article><small>01 / YOUR NOTE</small><b>“How does this title enter so smoothly?”</b><span>Title reveal · MP4</span></article>
-      <article><small>02 / STUDY BRIEF EXAMPLE</small><b>Compare the first and last frames.</b><span>Next experiment</span>Try a slower finish on the last word. Compare it with the original at normal speed.</article>
-    </div>
+    <Example/>
    </div>
    <section id="setup" className={s.setup}>
-    <div><small>PERSONAL WINDOWS SETUP</small><h2>One PC. One setup.</h2>
+    <div><small>Personal Windows setup</small><h2>Bring one file.<br/>Leave with a routine.</h2>
     <p>We check compatibility, configure the local inbox together and walk through one of your own files. You leave with a repeatable way to capture, review and find the next idea.</p></div>
     <div><small>PROPOSED PILOT PRICE</small><h2>$49 <span>USD once</span></h2>
     <p>No monthly Relay fee. Request a compatibility check before booking. No payment today.</p>
