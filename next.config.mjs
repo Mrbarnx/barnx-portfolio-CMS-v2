@@ -9,7 +9,7 @@ const nextConfig = {
     return [
       {source:'/relay-product.html', destination:'https://relay.barnx.xyz/', permanent:false},
       {source:'/relay/:rest*', destination:'https://relay.barnx.xyz/', permanent:false},
-      {source:'/:rest(.+)', has:[{type:'host',value:'relay\\.barnx\\.xyz'}],
+      {source:'/:rest((?!relay-kit/).+)', has:[{type:'host',value:'relay\\.barnx\\.xyz'}],
         destination:'https://relay.barnx.xyz/', permanent:false},
     ];
   },
