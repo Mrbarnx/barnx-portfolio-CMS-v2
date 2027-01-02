@@ -9,7 +9,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '',
     '/apps',
     '/creative',
-    '/relay',
     '/projects',
     '/resume',
     '/projects/barnx-portfolio-cms',

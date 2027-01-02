@@ -39,7 +39,6 @@ export default function Apps(){
       <h1>Things I’m building<span>.</span></h1>
   <p>Try a preview, explore a working product or ask about a prototype.</p>
   <nav>{groups.map(g=><a href={'#'+g.id} key={g.id}>{g.title} ↓</a>)}</nav></header>
-  <Link className={s.feature} href="/relay"><div><small>FEATURED / EARLY ACCESS</small><h2>Barnx Relay</h2><p>Keep the reason you saved that clip. Bring the link, your note and the next step back to your PC.</p><strong>See how it works ↗</strong></div><div className={s.stack} aria-hidden="true"><i/><i/><i>↗</i></div></Link>
   {groups.map(g=><section key={g.id} id={g.id}><h2>{g.title}</h2>
    {g.items.map(([name,description,status,url])=><a className={s.row} key={name} href={url||'mailto:mrbarnx@gmail.com?subject='+encodeURIComponent('Tell me about '+name)}><strong>{name}</strong><span>{description}</span><small>{status} · {url?'Visit':'Enquire'} <ArrowUpRight size={16}/></small></a>)}
   </section>)}

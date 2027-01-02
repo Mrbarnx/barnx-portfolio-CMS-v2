@@ -4,10 +4,20 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./public/downloads/*.md'],
   },
+  // Keep existing bookmarks working. Only the product host serves the independent site.
   async redirects() {
-    // Keep the product address separate from CMS and API routes.
-    return [{ source: '/:path*', has: [{type:'host', value:'relay\\.barnx\\.xyz'}],
-      destination:'https://barnx.indevs.in/relay', permanent:false }];
+    return [
+      {source:'/relay-product.html', destination:'https://relay.barnx.xyz/', permanent:false},
+      {source:'/relay/:rest*', destination:'https://relay.barnx.xyz/', permanent:false},
+      {source:'/:rest(.+)', has:[{type:'host',value:'relay\\.barnx\\.xyz'}],
+        destination:'https://relay.barnx.xyz/', permanent:false},
+    ];
+  },
+  async rewrites() {
+    return {beforeFiles:[
+      {source:'/', has:[{type:'host',value:'relay\\.barnx\\.xyz'}],
+       destination:'/relay-product.html'}
+    ],afterFiles:[],fallback:[]};
   },
   async headers() {
     const securityHeaders = [
